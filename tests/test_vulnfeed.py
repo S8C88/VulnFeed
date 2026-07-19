@@ -445,9 +445,13 @@ class TestCmdReport:
             cmd_report(args)
 
     def test_report_with_cache(self, cached_recent_json, exploitdb_csv_path):
-        args = MockArgs(exploitdb=str(exploitdb_csv_path), output=None)
-        matched = cmd_report(args)
-        assert len(matched) == 2
+        tmp_out = Path(tempfile.mktemp(suffix=".md"))
+        try:
+            args = MockArgs(exploitdb=str(exploitdb_csv_path), output=str(tmp_out))
+            matched = cmd_report(args)
+            assert len(matched) == 2
+        finally:
+            tmp_out.unlink(missing_ok=True)
 
 
 # ---------------------------------------------------------------------------
