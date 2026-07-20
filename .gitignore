@@ -12,3 +12,6 @@ build/
 *~
 .DS_Store
 vulnfeed_report.md
+
+.coverage
+.coverage.*
