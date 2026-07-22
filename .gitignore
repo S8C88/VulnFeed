@@ -15,3 +15,5 @@ vulnfeed_report.md
 
 .coverage
 .coverage.*
+.pytest_cache/
+*.pyc
